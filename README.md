@@ -40,9 +40,9 @@ Demo: https://www.hmlab.id/nginxshield/
 
 **Project Structure**
 
-nginxshield/
-├── app/
-│   ├── Firewall.php
+>nginxshield/
+>├── app/
+>│   ├── Firewall.php
 │   ├── FirewallReader.php
 │   ├── Auth.php
 │   └── Http.php

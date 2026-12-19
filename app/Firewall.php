@@ -54,12 +54,41 @@ if (!is_file($logFile) || !is_readable($logFile)) {
 /*
  * Write security event as JSON Lines.
  */
-$writeEvent = static function (array $event) use ($eventFile): void {
-    file_put_contents(
+$securityEventCount = (int) ($state['security_event_count'] ?? 0);
+
+/*
+ * Initialize counter for existing installations.
+ */
+if (!isset($state['security_event_count'])) {
+    $securityEventCount = 0;
+
+    if (is_file($eventFile)) {
+        $lines = file($eventFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+        foreach ($lines ?: [] as $line) {
+            if (is_array(json_decode($line, true))) {
+                $securityEventCount++;
+            }
+        }
+    }
+}
+
+/*
+ * Write security event and increment cumulative counter.
+ */
+$writeEvent = static function (array $event) use (
+    $eventFile,
+    &$securityEventCount
+): void {
+    $written = file_put_contents(
         $eventFile,
         json_encode($event, JSON_UNESCAPED_SLASHES) . PHP_EOL,
         FILE_APPEND | LOCK_EX
     );
+
+    if ($written !== false) {
+        $securityEventCount++;
+    }
 };
 
 /*
@@ -535,6 +564,7 @@ $state = [
     'blocked' => $blocked,
     'reasons' => $reasons,
     'alerts' => $alerts,
+    'security_event_count' => $securityEventCount,
     '_meta' => ['last_run' => $now, 'engine' => 'nginxshield'],
 ];
 

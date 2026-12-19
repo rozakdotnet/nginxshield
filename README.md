@@ -137,4 +137,15 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now nginxshield.timer
 ```
 
-
+4.Include the ip restrictions to nginx configuration.
+```text
+server {
+    # Existing server configuration
+    include /opt/nginxshield/db/auto-blocked-ips.conf;
+} 
+```
+Reload the configuration.
+```text
+sudo nginx -t
+sudo systemctl reload nginx
+```

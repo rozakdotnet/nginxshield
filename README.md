@@ -78,7 +78,7 @@ nginxshield/
 - Read access to the configured Nginx access log.
 - Root privileges for firewall engine execution and Nginx configuration updates.
 
-## Nginshield Installation
+## Nginxshield Installation
 
 A.You can choose between two installation methods:
 
@@ -113,3 +113,25 @@ C.Edit configuration `config/config.php`
         'nginx_access_log' => '/var/log/nginx/hmlab.id.access.log',        
     ]
 ```
+
+D.Activate the service
+1.Edit `systemd/nginxshield.service`, set ExecStart to the actual installation path. Example:
+```text
+ExecStart=/usr/bin/php /opt/nginxshield/app/Firewall.php 
+```
+For timer interval (10s) `systemd/nginxshield.timer`.
+2.Install the service and timer.
+```text
+sudo cp /opt/nginxshield/systemd/nginxshield.service \
+/etc/systemd/system/
+
+sudo cp /opt/nginxshield/systemd/nginxshield.timer \
+/etc/systemd/system/ 
+```
+3.Reload
+```text
+sudo systemctl daemon-reload
+sudo systemctl enable --now nginxshield.timer
+```
+
+

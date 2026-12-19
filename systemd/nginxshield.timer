@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Nginxshield Firewall Engine periodically
+
+[Timer]
+OnBootSec=10sec
+OnUnitActiveSec=10sec
+AccuracySec=1sec
+Unit=nginxshield.service
+
+[Install]
+WantedBy=timers.target

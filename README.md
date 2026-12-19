@@ -115,6 +115,7 @@ C.Edit configuration `config/config.php`
 ```
 
 D.Activate the service
+
 1.Edit `systemd/nginxshield.service`, set ExecStart to the actual installation path. Example:
 ```text
 ExecStart=/usr/bin/php /opt/nginxshield/app/Firewall.php 

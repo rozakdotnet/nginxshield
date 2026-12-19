@@ -120,6 +120,7 @@ D.Activate the service
 ExecStart=/usr/bin/php /opt/nginxshield/app/Firewall.php 
 ```
 For timer interval (10s) `systemd/nginxshield.timer`.
+
 2.Install the service and timer.
 ```text
 sudo cp /opt/nginxshield/systemd/nginxshield.service \
@@ -128,6 +129,7 @@ sudo cp /opt/nginxshield/systemd/nginxshield.service \
 sudo cp /opt/nginxshield/systemd/nginxshield.timer \
 /etc/systemd/system/ 
 ```
+
 3.Reload
 ```text
 sudo systemctl daemon-reload

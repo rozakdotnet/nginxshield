@@ -54,7 +54,7 @@ final class FirewallReader
             'summary' => [
                 'blocked_ips' => count($blocked),
                 'traffic_anomalies' => count($anomalies),
-                'security_events' => count($events),
+                'security_events' => (int) ($state['security_event_count'] ?? count($events)),
             ],
             'blocked' => $blocked,
             'anomalies' => $anomalies,

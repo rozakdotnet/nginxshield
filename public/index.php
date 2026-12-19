@@ -95,7 +95,7 @@ endif;
         <section class="metrics">
             <article class="metric-card"><div class="metric-top"><span>Blocked IPs</span><span class="metric-symbol red">⊘</span></div><div class="metric-value" id="blocked-count">—</div><div class="metric-note">Currently active bans</div></article>
             <article class="metric-card"><div class="metric-top"><span>Traffic anomalies</span><span class="metric-symbol amber">⌁</span></div><div class="metric-value" id="anomaly-count">—</div><div class="metric-note">IPs under rate monitoring</div></article>
-            <article class="metric-card"><div class="metric-top"><span>Security events</span><span class="metric-symbol blue">◷</span></div><div class="metric-value" id="event-count">—</div><div class="metric-note">Recent recorded events</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Security events</span><span class="metric-symbol blue">◷</span></div><div class="metric-value" id="event-count">—</div><div class="metric-note">Recorded events</div></article>
         </section>
         <section class="content-grid">
             <article class="panel blocked-panel">

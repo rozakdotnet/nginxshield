@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 
 /*
- * Nginx Firewall + Anti-DDoS
+ * Nginx Firewall + Anti-DDoS base (not fully yet)
  *
  * Features:
  * - Consecutive HTTP error detection

@@ -80,17 +80,36 @@ nginxshield/
 
 ## Nginshield Installation
 
-You can choose between two installation methods:
+A.You can choose between two installation methods:
 
 1. **Separate installation:** Keep the entire project in `/opt/nginxshield`, then copy the `public` directory to your web server's document root.
    ```text
    sudo chown -R root:root /opt/nginxshield
-   sudo chmod -R 755 /opt/nginxshield
+   sudo find /opt/nginxshield -type d -exec chmod 755 {} \;
+   sudo find /opt/nginxshield -type f -exec chmod 644 {} \;
    ```
-3. **Single-directory installation:** Store the entire project in your web directory.
+2. **Single-directory installation:** Store the entire project in your web directory.
    ```text
-   sudo chown -R root:root **/path/to/nginxshield**
-   sudo find **/path/to/nginxshield** -type d -exec chmod 755 {} \;
-   sudo find **/path/to/nginxshield** -type f -exec chmod 644 {} \;
-
+   sudo chown -R root:root **/path/to/nginxshield
+   sudo find /path/to/nginxshield** -type d -exec chmod 755 {} \;
+   sudo find /path/to/nginxshield** -type f -exec chmod 644 {} \;
+   ```
+  
 For either method, make sure the paths in `config.php` and the systemd service files are configured correctly.
+
+B.Generate hash password.
+```text
+php -r 'echo password_hash("YOUR-STRONG-PASSWORD", PASSWORD_DEFAULT), PHP_EOL;'
+```
+Copy the codes.
+
+C.Edit configuration `config/config.php`
+```text
+'app' => [        
+        'password_hash' => 'The hash password',
+    ],
+
+    'paths' => [
+        'nginx_access_log' => '/var/log/nginx/hmlab.id.access.log',        
+    ]
+```

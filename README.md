@@ -149,3 +149,6 @@ Reload the configuration.
 sudo nginx -t
 sudo systemctl reload nginx
 ```
+
+
+Read full explanation on https://www.hmlab.id/blog/nginxshield-firewall-anti-ddos
